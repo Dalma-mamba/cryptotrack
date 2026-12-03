@@ -6,33 +6,23 @@
   <meta name="description" content="CryptoTrack - Cryptocurrency market monitoring dashboard">
   <title>CryptoTrack | Crypto Dashboard</title>
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <header>
+<header>
     <h1>CryptoTrack</h1>
-    <p>Your cryptocurrency market dashboard</p>
-  </header>
+    <p>Your Cryptocurrency Market Dashboard</p>
+</header>
 
-  <main>
-    <section id="market-overview">
-      <h2>Market Overview</h2>
-      <p>Top cryptocurrencies by market capitalization</p>
-      <div id="market-summary" class="market-summary" aria-live="polite">
-        <p>Loading market data...</p>
-      </div>
+<main>
+    <section class="market-section">
+        <h2>Cryptocurrency Market</h2>
+
+        <div id="crypto-list">
+            <p>Loading cryptocurrency data...</p>
+        </div>
     </section>
+</main>
 
-    <section id="crypto-market">
-      <h2>Cryptocurrency Market</h2>
-      <div id="crypto-list" class="crypto-list" aria-live="polite" aria-busy="true">
-        <p class="loading">Loading cryptocurrency prices...</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 CryptoTrack. All rights reserved.</p>
-  </footer>
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>

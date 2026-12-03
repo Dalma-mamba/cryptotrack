@@ -149,3 +149,38 @@ footer {
     padding: 16px;
   }
 }
+
+.market-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+#crypto-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.crypto-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+}
+
+.crypto-card img {
+    width: 45px;
+    height: 45px;
+}
+
+.crypto-card h3 {
+    margin: 0 0 8px;
+}
+
+.crypto-card p {
+    margin: 5px 0;
+}
