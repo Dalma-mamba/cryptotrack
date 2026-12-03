@@ -35,8 +35,40 @@
             <p>Loading cryptocurrency data...</p>
         </div>
     </section>
+
+    <section class="chart-section">
+
+        <h2>Cryptocurrency Price Chart</h2>
+
+        <div class="chart-controls">
+
+            <select id="chart-coin">
+                <option value="bitcoin">Bitcoin</option>
+                <option value="ethereum">Ethereum</option>
+                <option value="tether">Tether</option>
+                <option value="binancecoin">BNB</option>
+                <option value="ripple">XRP</option>
+                <option value="solana">Solana</option>
+                <option value="tron">TRON</option>
+            </select>
+
+            <div class="time-buttons">
+                <button data-days="1">1D</button>
+                <button data-days="7">7D</button>
+                <button data-days="30">30D</button>
+                <button data-days="365">1Y</button>
+            </div>
+
+        </div>
+
+        <div id="price-chart"></div>
+
+        <p id="chart-status">Loading chart...</p>
+
+    </section>
 </main>
 
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <script type="module" src="./js/main.js"></script>
 </body>
 </html>

@@ -62,3 +62,28 @@ export async function getGlobalData() {
     return null;
   }
 }
+
+export async function getOHLCData(coinId, days = 7) {
+  try {
+    const headers = {
+      accept: "application/json",
+    };
+    if (API_KEY) {
+      headers["x-cg-demo-api-key"] = API_KEY;
+    }
+
+    const response = await fetch(
+      `${API_URL}/coins/${encodeURIComponent(coinId)}/ohlc?vs_currency=usd&days=${days}`,
+      { headers }
+    );
+
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Could not fetch chart data:", error);
+    return [];
+  }
+}

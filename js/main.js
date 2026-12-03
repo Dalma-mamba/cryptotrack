@@ -1,4 +1,8 @@
-import { getMarketData, getGlobalData } from "./api.js";
+import {
+    getMarketData,
+    getGlobalData,
+    getOHLCData
+} from "./api.js";
 
 const cryptoList = document.querySelector("#crypto-list");
 const marketStats = document.querySelector("#market-stats");
@@ -73,3 +77,104 @@ searchInput.addEventListener("input", () => {
 });
 
 loadCryptoData();
+
+const chartContainer = document.querySelector("#price-chart");
+const chartCoin = document.querySelector("#chart-coin");
+const chartStatus = document.querySelector("#chart-status");
+
+const priceChart = LightweightCharts.createChart(
+    chartContainer,
+    {
+        width: chartContainer.clientWidth,
+        height: 400,
+
+        layout: {
+            background: {
+                color: "#111d33"
+            },
+            textColor: "#ffffff"
+        },
+
+        grid: {
+            vertLines: {
+                color: "#26364f"
+            },
+            horzLines: {
+                color: "#26364f"
+            }
+        },
+
+        timeScale: {
+            timeVisible: true,
+            borderColor: "#26364f"
+        }
+    }
+);
+
+const candleSeries = priceChart.addCandlestickSeries({
+    upColor: "#20c997",
+    downColor: "#ef4444",
+    borderUpColor: "#20c997",
+    borderDownColor: "#ef4444",
+    wickUpColor: "#20c997",
+    wickDownColor: "#ef4444"
+});
+
+async function loadPriceChart(coinId, days) {
+    chartStatus.textContent = "Loading historical prices...";
+
+    candleSeries.setData([]);
+
+    const data = await getOHLCData(coinId, days);
+
+    if (!data.length) {
+        chartStatus.textContent =
+            "Unable to load chart data. Please try again.";
+        return;
+    }
+
+    const candles = data.map(candle => ({
+        time: Math.floor(candle[0] / 1000),
+        open: candle[1],
+        high: candle[2],
+        low: candle[3],
+        close: candle[4]
+    }));
+
+    candleSeries.setData(candles);
+
+    priceChart.timeScale().fitContent();
+
+    chartStatus.textContent = "Historical prices loaded successfully.";
+}
+
+let selectedDays = 7;
+
+chartCoin.addEventListener("change", () => {
+    loadPriceChart(chartCoin.value, selectedDays);
+});
+
+document.querySelectorAll("[data-days]").forEach(button => {
+    button.addEventListener("click", () => {
+
+        selectedDays = Number(button.dataset.days);
+
+        document.querySelectorAll("[data-days]").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        loadPriceChart(chartCoin.value, selectedDays);
+    });
+});
+
+document.querySelector('[data-days="7"]').classList.add("active");
+
+loadPriceChart("bitcoin", 7);
+
+window.addEventListener("resize", () => {
+    priceChart.applyOptions({
+        width: chartContainer.clientWidth
+    });
+});
