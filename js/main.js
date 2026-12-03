@@ -2,10 +2,11 @@
 
 import { getMarketData } from "./api.js";
 
-console.log("CryptoTrack is running!");
+async function loadCryptoData() {
+  const cryptocurrencies = await getMarketData();
 
-async function initializeDashboard() {
-  console.log("Initializing dashboard...");
+  console.log("CryptoTrack Market Data:");
+  console.log(cryptocurrencies);
 }
 
-initializeDashboard();
+loadCryptoData();
