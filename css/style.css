@@ -51,3 +51,101 @@ footer {
   padding: 20px;
   color: #a5b4c8;
 }
+
+.market-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.market-summary article {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid #26334b;
+  border-radius: 8px;
+  background: #0b1120;
+}
+
+.market-summary span {
+  color: #a5b4c8;
+  font-size: 14px;
+}
+
+.crypto-list {
+  display: grid;
+  gap: 10px;
+}
+
+.crypto-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #26334b;
+  border-radius: 8px;
+  background: #0b1120;
+}
+
+.coin,
+.coin-value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.coin img {
+  border-radius: 50%;
+}
+
+.coin div,
+.coin-value {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.coin-value {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.coin span,
+.error,
+.loading {
+  color: #a5b4c8;
+}
+
+.positive {
+  color: #36d399;
+}
+
+.negative {
+  color: #f87171;
+}
+
+#retry-market {
+  width: fit-content;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #36d399;
+  color: #07111d;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 16px auto;
+    padding: 12px;
+  }
+
+  section {
+    padding: 16px;
+  }
+}

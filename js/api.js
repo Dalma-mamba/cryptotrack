@@ -1,27 +1,39 @@
 // CryptoTrack - API functions
 
 const API_URL = "https://api.coingecko.com/api/v3";
-const API_KEY = "CG-m76ZJiGnPkPCBZjtGhpm5dzC";
+const REQUEST_TIMEOUT_MS = 15000;
 
 export async function getMarketData() {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
   try {
     const response = await fetch(
-      `${API_URL}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1`,
+      `${API_URL}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false&price_change_percentage=24h`,
       {
         headers: {
           accept: "application/json",
-          "x-cg-demo-api-key": API_KEY,
         },
+        signal: controller.signal,
       }
     );
 
     if (!response.ok) {
-      throw new Error(`API Error: ${response.status}`);
+      throw new Error(`CoinGecko API request failed (${response.status}).`);
     }
 
-    return await response.json();
+    const data = await response.json();
+    if (!Array.isArray(data)) {
+      throw new Error("CoinGecko API returned an unexpected response.");
+    }
+
+    return data;
   } catch (error) {
-    console.error("Could not fetch crypto data:", error);
+    if (error.name === "AbortError") {
+      throw new Error("Market data request timed out.");
+    }
     throw error;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
