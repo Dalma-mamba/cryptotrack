@@ -1,0 +1,53 @@
+/* CryptoTrack - Global Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0b1120;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+header {
+  padding: 25px;
+  background-color: #111c32;
+  border-bottom: 1px solid #26334b;
+}
+
+header h1 {
+  color: #36d399;
+  font-size: 28px;
+}
+
+header p {
+  color: #a5b4c8;
+}
+
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+section {
+  background-color: #111c32;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+section h2 {
+  margin-bottom: 12px;
+  color: #36d399;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #a5b4c8;
+}
