@@ -2,6 +2,7 @@
 
 const API_URL = "https://api.coingecko.com/api/v3";
 const REQUEST_TIMEOUT_MS = 15000;
+const API_KEY = globalThis.COIN_GECKO_API_KEY ?? "";
 
 export async function getMarketData() {
   const controller = new AbortController();
@@ -35,5 +36,29 @@ export async function getMarketData() {
     throw error;
   } finally {
     clearTimeout(timeoutId);
+  }
+}
+
+export async function getGlobalData() {
+  try {
+    const headers = {
+      accept: "application/json",
+    };
+    if (API_KEY) {
+      headers["x-cg-demo-api-key"] = API_KEY;
+    }
+
+    const response = await fetch(`${API_URL}/global`, { headers });
+
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    return result.data;
+  } catch (error) {
+    console.error("Could not fetch global data:", error);
+    return null;
   }
 }
